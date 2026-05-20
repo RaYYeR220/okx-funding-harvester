@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: okx-funding-harvester contributors
   version: 1.0.0
-  homepage: https://github.com/<owner>/okx-funding-harvester
+  homepage: https://github.com/RaYYeR220/okx-funding-harvester
 ---
 
 # okx-funding-harvester — Skill

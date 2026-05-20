@@ -10,7 +10,7 @@ Scans funding rates on Hyperliquid and GMX across 6 whitelisted pairs (ETH, BTC,
 ## Quick start
 
 ```bash
-git clone <repo>
+git clone https://github.com/RaYYeR220/okx-funding-harvester.git
 cd okx-funding-harvester
 npm install
 npm run ci          # lint + tests, all green

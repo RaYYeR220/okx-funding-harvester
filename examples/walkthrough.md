@@ -7,7 +7,7 @@ This environment uses `npx tsx` to run the TypeScript dispatcher (no `bun` requi
 ## Setup (30 seconds)
 
 ```bash
-git clone https://github.com/<owner>/okx-funding-harvester.git
+git clone https://github.com/RaYYeR220/okx-funding-harvester.git
 cd okx-funding-harvester
 npm install
 npm run ci   # lint + tests all green

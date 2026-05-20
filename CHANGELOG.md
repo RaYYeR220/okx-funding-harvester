@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] — 2026-05-21
+## [1.0.0] — 2026-05-20
 
 ### Added
 - Initial release for OKX Agentic Trading Competition (Skill Quality Award).
