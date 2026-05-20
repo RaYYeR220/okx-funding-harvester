@@ -2,7 +2,7 @@
 
 ## Output convention
 
-All CLI commands default to JSON output. Use `--format text` for human-readable summaries.
+All CLI commands emit JSON — this is the v1 output format. A `--format text` human-readable mode is planned (roadmap); v1 always prints JSON.
 
 ## `scan` output
 

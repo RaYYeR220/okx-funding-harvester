@@ -32,6 +32,8 @@ See `_shared/types.ts → HARD_LIMITS`.
 | MIN_EV_APR | 8% | Below this, costs eat profits |
 | MIN_SCORE | 1.5 | Risk-adjusted floor |
 
+**Enforcement status in v1:** `MAX_POSITION_PCT`, `MIN_DISTANCE_TO_LIQ`, `MIN_PERP_VOLUME_24H_USD`, `MIN_SPOT_VOLUME_24H_USD`, `MIN_ORACLE_AGREEMENT`, `MIN_EV_APR`, `MIN_SCORE`, `MAX_GAS_PCT` are checked deterministically (see `risk-gate.ts` and `position-sizer.ts`). `MAX_LEVERAGE` and `MAX_SLIPPAGE_BPS` are defined and surfaced to the agent but **advisory in v1** — they belong to the execution layer (the actual `onchainos` order placement), which is mocked in this submission. Wiring them into live order placement is part of the production integration, not the strategy logic shipped here.
+
 ## Custody Model
 
 - **Skill does NOT hold private keys.**
@@ -48,9 +50,15 @@ See `_shared/types.ts → HARD_LIMITS`.
 ## Kill Switch
 
 - `disarm` writes `armed = false` to state.
-- While disarmed, the agent MUST refuse all open / rebalance / auto-close actions, including emergency_close.
-- The user retains the ability to close the position manually.
-- `arm` requires explicit phrase "I am arming the harvester" to prevent accidental re-enable.
+- While disarmed, the skill refuses ALL automated actions — open, rebalance, reduce, AND emergency_close.
+- The user retains the ability to close the position manually at any time.
+- `arm` requires the explicit phrase "I am arming the harvester". This is enforced at the agent/instruction layer (the LLM gates it), not in `cli.ts` — the `arm` command itself just flips the flag.
+
+### Design tradeoff (deliberate)
+
+The kill switch intentionally disables `emergency_close` too. Rationale: the primary reason a user disarms is that they suspect the skill is **malfunctioning**. An auto emergency_close is itself a pair of market orders — exactly the kind of action you do NOT want a misbehaving bot to take. So `disarm` means "stop trading on my behalf, full stop; I am taking over." The cost is explicit: **a disarmed position has no automated liquidation protection, and the user is responsible for closing it manually.** The skill states this plainly when `disarm` is invoked.
+
+If your risk posture instead requires the safety net to always run, change `cli.ts` so the `monitor` command still permits `emergency_close` while disarmed but blocks `open`/`rebalance`/`reduce`. v1 ships the more conservative "disarm = full stop" behavior on purpose.
 
 ## Explicit Out-of-Scope (for evaluators)
 

@@ -1,6 +1,6 @@
 ---
 name: okx-funding-harvester
-description: Use this skill when the user asks about funding rate arbitrage, delta-neutral strategies, cash-and-carry trades, or basis trades between Hyperliquid and GMX perpetuals. Triggers: "find funding opportunities", "what's the best funding rate", "open a delta-neutral position", "carry trade on ETH/BTC/SOL", "scan perp funding", "monitor my funding position", "close my carry trade", "disarm the harvester". Operates on whitelist ETH/BTC/SOL/ARB/LINK/AVAX. Hybrid execution: user confirms opening, auto on protective re-hedge and emergency close. Includes 10-point pre-trade safety gate and a kill-switch. Skill is NOT for memecoin sniping, LP management, options, or prediction markets — route those elsewhere.
+description: Use this skill when the user asks about funding rate arbitrage, delta-neutral strategies, cash-and-carry trades, or basis trades between Hyperliquid and GMX perpetuals. Triggers: "find funding opportunities", "what's the best funding rate", "open a delta-neutral position", "carry trade on ETH/BTC/SOL", "scan perp funding", "monitor my funding position", "close my carry trade", "disarm the harvester". Operates on whitelist ETH/BTC/SOL/ARB/LINK/AVAX. Hybrid execution: user confirms opening, auto on protective re-hedge and emergency close. Includes 11-point pre-trade safety gate and a kill-switch. Skill is NOT for memecoin sniping, LP management, options, or prediction markets — route those elsewhere.
 license: MIT
 metadata:
   author: okx-funding-harvester contributors
@@ -36,7 +36,7 @@ Before ANY action that touches user funds, the agent MUST:
 
 ## Runtime note
 
-Helper scripts are TypeScript, executed with `npx tsx` (this environment has no `bun`). Wherever a helper is invoked below, the form is `npx tsx <path> ...`. All commands print JSON by default; pass `--format text` for human-readable output.
+Helper scripts are TypeScript, executed with `npx tsx` (this environment has no `bun`). Wherever a helper is invoked below, the form is `npx tsx <path> ...`. All commands emit JSON (the v1 output format). A `--format text` human-readable mode is on the roadmap; v1 always prints JSON.
 
 ## Command Index
 

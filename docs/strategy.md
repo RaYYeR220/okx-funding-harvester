@@ -55,11 +55,13 @@ risk_proxy(S3)     = √(σ(funding_A)² + σ(funding_B)² + 2σ(basis)) × √h
 
 Selector ranks by `score`. Tie-break favors S3 (capital efficiency).
 
+> **v1 simplification:** the shipped `funding-scanner.ts` approximates `risk_proxy` with a monotonic heuristic (`abs(funding_apr) × 0.5 + ε`, plus a basis term for S3) rather than a fully estimated `σ(funding) × √h`. This preserves correct *ranking* between candidates while avoiding a historical-volatility data dependency in the MVP. Replacing the heuristic with realized funding volatility is a straightforward v2 upgrade and does not change the selector/gate interfaces.
+
 ## Entry thresholds
 
 - `expected_apr_net ≥ MIN_EV_APR` (default 8% annualized)
 - `score ≥ MIN_SCORE` (default 1.5)
-- All 10 pre-trade gates pass (see `risk-model.md`)
+- All 11 pre-trade gates pass (see `risk-model.md`)
 
 ## Lifecycle triggers (see `_shared/rebalance-advisor.ts`)
 

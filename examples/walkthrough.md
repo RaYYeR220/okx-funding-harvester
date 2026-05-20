@@ -54,7 +54,7 @@ Expected: candidates sorted by `score`. On this fixture (SOL + ETH data) the top
 npx tsx examples/cli.ts recommend --use-fixtures tests/fixtures/scenario-1.json
 ```
 
-Expected: the SOL S3 candidate, the full 10-check gate breakdown (`gates.all_passed = true`), and a one-line `reasoning`.
+Expected: the SOL S3 candidate, the full 11-check gate breakdown (`gates.all_passed = true`), and a one-line `reasoning`.
 
 ## Step 4: Open the position (with confirm)
 

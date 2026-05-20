@@ -20,7 +20,7 @@ const ok: RiskGateInputs = {
 };
 
 describe("runRiskGate", () => {
-  it("all 10 checks pass on healthy inputs", () => {
+  it("all 11 checks pass on healthy inputs", () => {
     const r = runRiskGate(ok);
     expect(r.all_passed).toBe(true);
     expect(Object.values(r.checks).every((c) => c.pass)).toBe(true);

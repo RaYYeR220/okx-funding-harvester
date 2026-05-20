@@ -54,7 +54,7 @@ funding-scanner → strategy-selector → risk-gate → user confirm → open
 
 ## Risk Management Summary
 
-10 pre-trade gates (all must pass): pair-in-whitelist, min-EV, min-score, perp-volume, spot-volume, oracle-divergence, funding-freshness, ATR threshold, gas cap, position-size cap, no-active-position.
+11 pre-trade gates (all must pass): pair-in-whitelist, min-EV, min-score, perp-volume, spot-volume, oracle-divergence, funding-freshness, ATR threshold, gas cap, position-size cap, no-active-position.
 
 Auto-triggers during a position's life (no confirm):
 
@@ -83,7 +83,7 @@ v1 explicitly does NOT include: parallel multi-asset positions, Drift/Jupiter/So
 | Criterion | Where to look |
 |-----------|---------------|
 | Strategy completeness | `docs/strategy.md`, `_shared/strategy-selector.ts`, three implemented strategies, adaptive selector |
-| Risk control framework | `docs/risk-model.md`, `HARD_LIMITS` in `_shared/types.ts`, `risk-gate.ts` (10 checks), `rebalance-advisor.ts`, kill switch |
+| Risk control framework | `docs/risk-model.md`, `HARD_LIMITS` in `_shared/types.ts`, `risk-gate.ts` (11 checks), `rebalance-advisor.ts`, kill switch |
 | Execution reliability | TS helpers with unit tests, zod validation, idempotency via `client_order_id` + state lock, retry rules in `cli-wrapper.ts` |
 | User safety | Hybrid execution (confirm on open), OKX wallet custody, `disarm`/`arm` flow, explicit out-of-scope |
 | Observability | Structured JSON logs in every decision, `status`/`logs` commands, `examples/walkthrough.md` |
