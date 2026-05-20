@@ -1,0 +1,7 @@
+{
+  "ts_now": "2026-05-19T14:00:00Z",
+  "active_position_legs": [
+    { "venue": "hyperliquid", "pair": "SOL", "side": "long", "size_base": 30, "notional_usd": 5400, "entry_price_usd": 180.5, "current_price_usd": 181.2, "margin_ratio": 3.2, "distance_to_liq_pct": 0.34, "client_order_id": "long-1", "realized_funding_pnl_usd": 1.85 },
+    { "venue": "gmx", "pair": "SOL", "side": "short", "size_base": 30, "notional_usd": 5400, "entry_price_usd": 180.7, "current_price_usd": 181.2, "margin_ratio": 3.1, "distance_to_liq_pct": 0.33, "client_order_id": "short-1", "realized_funding_pnl_usd": 1.92 }
+  ]
+}
