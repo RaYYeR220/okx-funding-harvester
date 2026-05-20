@@ -1,0 +1,8 @@
+node_modules/
+*.log
+~/.okx-funding-harvester/
+state.json
+.env
+.DS_Store
+coverage/
+dist/
